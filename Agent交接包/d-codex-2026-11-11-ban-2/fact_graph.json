@@ -1,0 +1,91 @@
+{
+  "project_id": "Matroid_Building_Set_Higher_Chern_2026",
+  "protocol": "OpenAI-Claude-Danus-v1",
+  "target_paper": "Ronnie Cheng, arXiv:2606.22650v2 (July 2026), Tangent classes for matroid building sets",
+  "rules": {
+    "allowed_statuses": ["EXTERNAL_THEOREM", "CONJECTURED", "DISPROVED", "CAS_CERTIFIED", "PROVED"],
+    "dependency_gate": "A PROVED node may ONLY depend on EXTERNAL_THEOREM (with exact paper/theorem citation) or PROVED/CAS_CERTIFIED nodes verified by a standalone stateless script over exact arithmetic."
+  },
+  "nodes": [
+    {
+      "id": "EXT-FY04-CHOW",
+      "status": "EXTERNAL_THEOREM",
+      "statement": "Feichtner-Yuzvinsky presentation, Grobner basis, and Poincare duality of A(M, G): For a loopless matroid M of rank r = d + 1 on E and a building set G containing E, the nested-set fan Sigma_{M,G} in N_E tensor R (rk N_E = |E| - 1) has pure maximal cone dimension d and defines a smooth (generally non-proper when |E| > r) unimodular toric variety X_{M,G} of dimension |E| - 1 (containing the d-dimensional smooth projective wonderful compactification W_{L,G} when M is realized by L). Its Chow ring A(M, G) = Z[x_F : F in G \\ {E}]/(I_G + J_G) ~= A^*(X_{M,G}) vanishes in degrees > d, satisfies d-dimensional Poincare duality with degree map int_{M,G}(prod_{F in S} x_F) = 1 on every d-element G-nested set S subseteq G \\ {E}, and has hyperplane class alpha = sum_{F in G \\ {E} : e in F} x_F independent of e in E with int_{M,G} alpha^d = 1.",
+      "source": "Feichtner-Yuzvinsky, Invent. Math. 155 (2004), Theorems 2 and 3; Ardila-Denham-Huh, J. Amer. Math. Soc. 36 (2023), no. 3, 727-794; Pagaria-Pezzoli, Int. Math. Res. Not. IMRN 2023, no. 23, 20118-20168; Cheng, arXiv:2606.22650v2, Section 2.3 (eq. 2.1-2.3), Theorem 2.1, Corollary 4.11, and Lemma 4.16",
+      "dependencies": [],
+      "verification_artifact": "Topic_2_Matroid/reference_tex/2-preliminaries.tex, 4-HRRpackage.tex"
+    },
+    {
+      "id": "EXT-CHENG-3.9-4.10",
+      "status": "EXTERNAL_THEOREM",
+      "statement": "One-Step Building-Set Chains, Relative Aluffi Recursion, and Star-Center Tangent Factorization (Section 2.4, Proposition 3.9, Definition 4.9, and Proposition 4.10 of Cheng, arXiv:2606.22650v2; Feichtner-Muller 2005; Eur-Ferroni-Matherne-Pagaria-Vecchi 2026): Every building-set inclusion G subseteq H connects via one-step enlargements B^+ = B union {F} with Fac_B(F) = {F_1, ..., F_l} (l >= 2), boundary divisor j_F : D_F = P(N_F) -> X_{M,B^+}, blow-up map rho_F : X_{M,B^+} -> X_{M,B}, and star center iota_F : Z_F = X_{M|F, B|F} x X_{M/F, B/F} -> X_{M,B} (codimension l in X_{M,B}, top Chow degree d - l) with normal bundle class N_F = sum_{i=1}^l O_{Z_F}(n_i) (n_i = iota_F^* x_{F_i}^B) and center tangent class T_hat_{Z_F} = T_{M|F, B|F} boxplus T_{M/F, B/F}, satisfying T_{M, B^+} = rho_F^* T_{M, B} + [O(x_F)] - [O] + sum_{i=1}^l ([O(rho_F^* x_{F_i}^B - x_F)] - [O(rho_F^* x_{F_i}^B)]) and iota_F^* T_{M, B} = T_hat_{Z_F} + N_F in K(Z_F).",
+      "source": "Feichtner-Muller, Proc. Amer. Math. Soc. 133 (2005), no. 4, 999-1006, Theorem 4.2; Eur-Ferroni-Matherne-Pagaria-Vecchi, arXiv:2504.16776, Proposition 5.2; Cheng, arXiv:2606.22650v2, Section 2.4, Section 3 (Lemma 3.7, Proposition 3.9), and Section 4 (Lemma 4.6, Definition 4.9, Proposition 4.10)",
+      "dependencies": ["EXT-FY04-CHOW"],
+      "verification_artifact": "Topic_2_Matroid/reference_tex/2-preliminaries.tex, 3-tangentclass.tex, 4-HRRpackage.tex"
+    },
+    {
+      "id": "EXT-CHENG-4.11-4.23",
+      "status": "EXTERNAL_THEOREM",
+      "statement": "Tangent HRR Package, Unconditional Truncation Reduction, and Polarized Surface Chern Formulas (Theorem 4.4, Corollaries 4.11, 4.13, 4.15, 4.20, 4.21, 4.23, Lemmas 4.16-4.18, and Proposition 4.19 of Cheng, arXiv:2606.22650v2): int_{M,G} td_k(T_{M,G}) alpha^{d-k} = (d-k)! [m^{d-k}] binom(m+d, d) and int_{M,G} c_d(T_{M,G}) = H_M^G(1); for 0 <= k <= d, the surjective truncation homomorphism pi_k : A(M,G) -> A(M^{(k)}, G^{(k)}) satisfies the exact identity pi_k(c(T_{M,G})) = (1+alpha)^{d-k} c(T_{M^{(k)}, G^{(k)}}) in A(M^{(k)}, G^{(k)}) and int_{M,G} beta alpha^{d-k} = int_{M^{(k)}, G^{(k)}} pi_k(beta) unconditionally for every beta in A^k(M,G); combining Corollaries 4.15, 4.20, 4.21, and 4.23 yields int_{M,G} c_1 alpha^{d-1} = d + 1, int_{M,G} c_1^2 alpha^{d-2} = (d+1)^2 - |G_2|, and int_{M,G} c_2 alpha^{d-2} = binom(d+1, 2) + |G_2|.",
+      "source": "Cheng, arXiv:2606.22650v2, Section 4, Theorem 4.4, Corollaries 4.11-4.15, 4.20-4.23, Lemmas 4.16-4.18, Proposition 4.19",
+      "dependencies": ["EXT-CHENG-3.9-4.10"],
+      "verification_artifact": "Topic_2_Matroid/reference_tex/4-HRRpackage.tex"
+    },
+    {
+      "id": "EXT-REIMAN-1958",
+      "status": "EXTERNAL_THEOREM",
+      "statement": "Reiman's Zarankiewicz Inequality for K_{2,2}-Free Bipartite Graphs (Reiman 1958): Let (U, V; E) be a bipartite graph with |U| = u, |V| = v, and |E| = I containing no 4-cycle K_{2,2} (every pair of distinct vertices in V has at most one common neighbor in U). Then sum_{x in U} binom(deg(x), 2) <= binom(v, 2), and Cauchy-Schwarz yields I(I - u) <= u * v * (v - 1), with equality (for u >= 1, v >= 2) if and only if deg(x) = m >= 2 is constant on U and every pair of distinct vertices in V has a unique common neighbor in U, i.e., (V, U) is a 2-(v, m, 1) Steiner design.",
+      "source": "I. Reiman, Uber ein Problem von K. Zarankiewicz, Acta Math. Acad. Sci. Hungar. 9 (1958), 269-273",
+      "dependencies": [],
+      "verification_artifact": "verify_results.py::test_6_reiman_and_pure_chern_inequalities"
+    },
+    {
+      "id": "EXT-SZEMEREDI-TROTTER-COMPLEX",
+      "status": "EXTERNAL_THEOREM",
+      "statement": "Complex Szemeredi-Trotter Point-Line Incidence Theorem in P^2(C) (Toth 2015; Zahl 2015): There exists an absolute constant K_ST > 0 such that for every finite set P of m distinct points and every finite set L of n distinct complex projective lines in P^2(C), the number of point-line incidences satisfies I(P, L) <= K_ST * ((m * n)^{2/3} + m + n).",
+      "source": "C. D. Toth, The Szemeredi-Trotter theorem in the complex plane, Combinatorica 35 (2015), no. 1, 95-126; J. Zahl, A Szemeredi-Trotter type theorem in R^4, Discrete Comput. Geom. 54 (2015), no. 3, 513-572; extending E. Szemeredi and W. T. Trotter, Combinatorica 3 (1983), 381-392",
+      "dependencies": [],
+      "verification_artifact": "manuscript.tex, Proposition 6.5"
+    },
+    {
+      "id": "DISPROVED-CODIM3-MONOTONICITY",
+      "status": "DISPROVED",
+      "statement": "Naive higher-codimension analogue of Cheng's Corollary 4.21 claiming (-1)^k int_{M,G} c_1(T_{M,G})^k alpha^{d-k} is monotone in G for k >= 3: FALSE already at k = 3, d = 3 at the unique minimal parameters (r, |E|) = (4, 5) across all 3 simple loopless matroids (U_{4,5} [unique minimal connected, 126,360 / 842,340 positive edges], U_{3,4} oplus U_{1,1} [7,488 / 96,088], and U_{2,3} oplus U_{2,2} [81 / 2,615], whereas non-simple U_{1,2} oplus U_{3,3} has 0 / 1,368) and from G_min on non-realizable Vamos V_8; moreover on U_{4,10} at G_max one has int c_1^3 = 94 > 64 = (d+1)^3. Likewise in codimension 4 (d = 4), ALL FOUR mixed Chern monomials c_1^4, c_1^2 c_2, c_2^2, c_1 c_3 fail monotonicity in G on U_{5,5} and U_{5,6}.",
+      "source": "manuscript.tex, Section 5 (Lemma 5.1, Proposition 5.2, Theorem 5.5)",
+      "dependencies": ["EXT-FY04-CHOW", "EXT-CHENG-3.9-4.10", "EXT-CHENG-4.11-4.23", "THM-1-PUSHFORWARD-CALCULUS", "THM-2-CODIM3-CLOSED-FORMS"],
+      "verification_artifact": "verify_results.py::test_4_monotonicity_reversals_and_cone, test_5_codim4_monomial_dichotomy"
+    },
+    {
+      "id": "THM-1-PUSHFORWARD-CALCULUS",
+      "status": "PROVED",
+      "statement": "Universal One-Step Enlargement Pushforward Calculus in A(M, B): Let B^+ = B union {F} with l = |Fac_B(F)| >= 2, N_k = c_k(N_F), s_m(N_F) the m-th Segre class of N_F (with s(N_F) = c(N_F)^{-1}), and z_q = c_q(T_hat_{Z_F}). Then: (1) (rho_F)_*(rho_F^*(beta) x_F^m) = 0 for 1 <= m <= l - 1 and (-1)^{m-1} (iota_F)_*(iota_F^*(beta) s_{m-l}(N_F)) for m >= l; (2) for every k >= 1, Delta_F(c_k) := (rho_F)_* c_k(T_{M,B^+}) - c_k(T_{M,B}) = (l - 1) (iota_F)_* c_{k-l}(T_hat_{Z_F}), and Delta_F(P) = 0 whenever l > deg(P); (3) in codimension 3, Delta_F(c_1 c_2) = 0 identically for ALL l >= 2, Delta_F(c_1^3) = -(iota_F)_*(2 N_1 + 3 z_1) (l=2), -8[Z_F] (l=3), 0 (l>=4), and Delta_F(c_3) = (iota_F)_*(z_1) (l=2), 2[Z_F] (l=3), 0 (l>=4); (4) in codimension 4, exact pushforward formulas hold for (c_1^4, c_1^2 c_2, c_2^2, c_1 c_3, c_4) at l in {2, 3, 4} (including Delta_F(c_2^2) = 0 identically at l = 3) and satisfy universal td_4-invariance -Delta_F(c_1^4) + 4 Delta_F(c_1^2 c_2) + 3 Delta_F(c_2^2) + Delta_F(c_1 c_3) - Delta_F(c_4) = 0.",
+      "source": "manuscript.tex, Theorem A and Section 3 (Lemma 3.1, Proposition 3.2, Theorem 3.3, Corollary 3.4)",
+      "dependencies": ["EXT-FY04-CHOW", "EXT-CHENG-3.9-4.10"],
+      "verification_artifact": "verify_results.py::test_2_symbolic_pushforward_calculus, work/pure_derive.py"
+    },
+    {
+      "id": "THM-2-CODIM3-CLOSED-FORMS",
+      "status": "PROVED",
+      "statement": "Closed-Form Flat-Lattice Formulas for Polarized Codimension-3 Mixed Chern Numbers: For every loopless matroid M of rank r = d + 1 >= 4 and every building set G containing E, letting n_2(G) = |G_2|, n_3(G) = |G_3|, and I_{2,3}(G) = |{(L, P) in G_2 x G_3 : L subsetneq P}|, one has: int_{M,G} c_1(T_{M,G})^3 alpha^{d-3} = (d+1)^3 - (3d+1) n_2(G) - 8 n_3(G) + 4 I_{2,3}(G), int_{M,G} c_1(T_{M,G}) c_2(T_{M,G}) alpha^{d-3} = d(d+1)^2 / 2, and int_{M,G} c_3(T_{M,G}) alpha^{d-3} = binom(d+1, 3) + (d-1) n_2(G) + 2 n_3(G). Moreover, for r = 4 (d = 3), H_M^G(t) = 1 + (1 + n_2(G) + n_3(G)) t + (1 + n_2(G) + n_3(G)) t^2 + t^3.",
+      "source": "manuscript.tex, Theorem B and Section 4 (Lemma 4.1 and two independent proofs of Theorem B)",
+      "dependencies": ["EXT-FY04-CHOW", "EXT-CHENG-4.11-4.23", "THM-1-PUSHFORWARD-CALCULUS"],
+      "verification_artifact": "verify_results.py::test_3_codim3_closed_forms_and_cubic_table"
+    },
+    {
+      "id": "THM-3-MONOTONICITY-CONE-DICHOTOMY",
+      "status": "PROVED",
+      "statement": "Monotonicity Phase Transition, Exact Monotone Cone in Codimension 3, and Codimension-4 Monomial Dichotomy: (1) For d >= 3, adjoining P in L_3 \\ B satisfies k_{B}(P) in {0, 1} and Delta_P(int c_1^3 alpha^{d-3}) = 4 k_B(P) - 8 in {-8, -4} < 0, whereas adjoining L in L_2 \\ B gives Delta_L(int c_1^3 alpha^{d-3}) = 4 m_B(L) - (3d + 1), which is > 0 iff m_B(L) >= ceil((3d+2)/4) (achieved at the unique minimal parameters (r,|E|)=(4,5) on all 3 simple loopless matroids U_{4,5} [unique minimal connected], U_{3,4} oplus U_{1,1}, and U_{2,3} oplus U_{2,2}, and from G_min on non-realizable Vamos V_8). (2) A linear combination Phi_{a,b,c}(M,G) = int_{M,G} (a c_1^3 + b c_1 c_2 + c c_3) alpha^{d-3} is universally non-decreasing in G across all loopless rank-(d+1) matroids (d >= 3) if and only if a >= 0, b in R, and c >= mu_d * a where mu_d = max(4, (3d+1)/(d-1)) (so mu_3 = 5, mu_4 = 13/3, mu_d = 4 for d >= 5); in particular int_{M,G} (c_1^3 + mu_d c_3) alpha^{d-3} >= (d+1)^3 + mu_d binom(d+1, 3), with equality iff n_3(G) = 0 (d in {3,4}), iff I_{2,3}(G) = 0 (d = 5), and iff n_2(G) = 0 (d >= 6), and for any mu > mu_d equality holds iff n_2(G) = n_3(G) = 0. (3) In codimension 4 (d = 4), among the five partition Chern numbers {c_1^4, c_1^2 c_2, c_2^2, c_1 c_3, c_4}, ONLY int_{M,G} c_4 is monotone in G.",
+      "source": "manuscript.tex, Theorem C and Section 5 (Lemma 5.1, Proposition 5.2, Theorem 5.3, Corollary 5.4, Theorem 5.5)",
+      "dependencies": ["EXT-CHENG-4.11-4.23", "THM-1-PUSHFORWARD-CALCULUS", "THM-2-CODIM3-CLOSED-FORMS"],
+      "verification_artifact": "verify_results.py::test_4_monotonicity_reversals_and_cone, test_5_codim4_monomial_dichotomy"
+    },
+    {
+      "id": "THM-4-REIMAN-CHERN-INEQUALITIES",
+      "status": "PROVED",
+      "statement": "Sharp Reiman-Chern, Pure 3/2-Power, and Characteristic-0 4/3-Power Inequalities: For every loopless matroid M of rank r = d + 1 >= 4 and building set G containing E: (1) Both primal and dual K_{2,2}-free Reiman bounds hold for (G_2, G_3; subsetneq): I_{2,3}(I_{2,3} - n_2) <= n_2 n_3(n_3 - 1) and I_{2,3}(I_{2,3} - n_3) <= n_3 n_2(n_2 - 1). Consequently, int_{M,G} c_1^3 alpha^{d-3} <= (d+1)^3 - (3d-1) n_2 - 8 n_3 + 2 sqrt(n_2^2 + 4 n_2 n_3(n_3 - 1)), with equality iff either degenerate (n_2 = 0; or n_3 = 0; or n_3 = 1 with I_{2,3} in {0, n_2}) or (G_3, G_2; supset) is a 2-(n_3, m, 1) Steiner design with m >= 2 (realized at G = G_min by PG(3, q) and the self-dual projective cones C_q over PG(2, q), and at G = G_max by U_{4,4}). (2) Eliminating (n_2, n_3) yields the sharp pure Chern-number inequality int_{M,G} c_1^3 alpha^{d-3} <= (d+1)^3 + C_d * (int_{M,G} c_3 alpha^{d-3} - binom(d+1, 3))^{3/2}, where C_d = 4 / (d+1)^{3/2} for d in {3, 4} and C_d = 8 / (3 sqrt(6) (d-1)) for d >= 5, with equality iff n_2(G) = n_3(G) = 0, and with both exponent 3/2 and constant C_d asymptotically sharp over positive-characteristic realizable matroids at G = G_min via (C_q oplus U_{d-3,d-3}, G_min) and (C_{q,m} oplus U_{d-3,d-3}, G_min). (3) Whenever M is C-realizable, generic projection and plane section map ALL flats of G_2 and G_3 for ANY building set G ni E to distinct points and lines in P^2(C), yielding int_{M,G} c_1^3 alpha^{d-3} <= (d+1)^3 + K * (int_{M,G} c_3 alpha^{d-3} - binom(d+1, 3))^{4/3} uniformly over ALL building sets G ni E (with the 2/3-power planar incidence step on I(G_{min,2}, H_3) for rich plane subfamilies H_3 subseteq G_{min,3} already tight at G = G_min via algebraically independent lifts of Elekes grid configurations, while full G_3 also obeys L_1 v L_2 in G_3 by Lemma 4.1(i)).",
+      "source": "manuscript.tex, Theorem D and Section 6 (Lemma 6.1, Proposition 6.2, Theorem 6.3, Corollary 6.4, Proposition 6.5)",
+      "dependencies": ["EXT-REIMAN-1958", "EXT-SZEMEREDI-TROTTER-COMPLEX", "THM-2-CODIM3-CLOSED-FORMS"],
+      "verification_artifact": "verify_results.py::test_6_reiman_and_pure_chern_inequalities, work/test_extremal.py"
+    }
+  ]
+}

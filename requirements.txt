@@ -1,0 +1,3 @@
+# Optional symbolic-algebra helper dependency used in exploratory scripts (`Agent交接包/.../work/`).
+# Core verification scripts under `01_Matroid/checks/` use Python 3.10+ standard library only.
+sympy
